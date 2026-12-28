@@ -115,10 +115,13 @@ def add_hidden(cases, workdir, seed):
     valid = os.path.join(workdir, "hidden_%d_valid.csv" % seed)
     with open(valid, "w", encoding="utf-8", newline="") as fh:
         fh.write(make_hidden_valid(seed))
+    crlf = os.path.join(workdir, "hidden_%d_valid_crlf.csv" % seed)
+    with open(crlf, "w", encoding="utf-8", newline="") as fh:
+        fh.write(make_hidden_valid(seed).replace("\n", "\r\n"))
     bad = os.path.join(workdir, "hidden_%d_bad.csv" % seed)
     with open(bad, "w", encoding="utf-8", newline="") as fh:
         fh.write(make_hidden_bad(seed))
-    return cases + [("hidden_valid", valid), ("hidden_bad", bad)]
+    return cases + [("hidden_valid", valid), ("hidden_crlf", crlf), ("hidden_bad", bad)]
 
 
 def norm(obj):

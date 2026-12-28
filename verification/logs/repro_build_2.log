@@ -2,8 +2,8 @@
 [build] assembling reference workspace (workspace + solution overlay)
 [build] cargo test -p pivot-core (reference)
 test tests::parses_sample_and_aggregates ... ok
-test tests::rejects_bad_query ... ok
 test tests::reports_bad_rows_with_lines ... ok
+test tests::quoted_fields_and_bom ... ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
@@ -27,20 +27,20 @@ warning: field `order_map` is never read
 
 warning: `pivot-core` (lib) generated 1 warning
    Compiling pivot-cli v1.0.0 (E:\AI接单\Clawhunt-2\delivery\work\21955\qimu-pivot-wasm\build\solution-ws\crates\pivot-cli)
-    Finished `release` profile [optimized] target(s) in 0.94s
+    Finished `release` profile [optimized] target(s) in 0.82s
 [build] wasm-pack nodejs build (reference)
 [INFO]: Checking for the Wasm target...
 [INFO]: Compiling to Wasm...
    Compiling proc-macro2 v1.0.113
    Compiling quote v1.0.47
    Compiling wasm-bindgen-shared v0.2.92
+   Compiling bumpalo v3.20.4
    Compiling log v0.4.35
    Compiling once_cell v1.21.4
-   Compiling bumpalo v3.20.4
    Compiling wasm-bindgen v0.2.92
    Compiling cfg-if v1.0.5
-   Compiling memchr v2.8.4
    Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
    Compiling serde_core v1.0.230
    Compiling zmij v1.0.23
    Compiling serde_json v1.0.157
@@ -66,10 +66,10 @@ warning: field `order_map` is never read
 
 warning: `pivot-core` (lib) generated 1 warning
    Compiling pivot-wasm v1.0.0 (E:\AI接单\Clawhunt-2\delivery\work\21955\qimu-pivot-wasm\build\solution-ws\crates\pivot-wasm)
-    Finished `release` profile [optimized] target(s) in 14.18s
+    Finished `release` profile [optimized] target(s) in 11.38s
 [INFO]: Installing wasm-bindgen...
 [INFO]: Optimizing wasm binaries with `wasm-opt`...
-[INFO]: :-) Done in 15.82s
+[INFO]: :-) Done in 12.81s
 [INFO]: :-) Your wasm pkg is ready to publish at E:\AI接单\Clawhunt-2\delivery\work\21955\qimu-pivot-wasm\build\wasm-ref-node.
 [build] wasm-pack web build (reference)
 [INFO]: Checking for the Wasm target...
@@ -86,15 +86,15 @@ warning: field `order_map` is never read
     = note: `#[warn(dead_code)]` on by default
 
 warning: `pivot-core` (lib) generated 1 warning
-    Finished `release` profile [optimized] target(s) in 0.03s
+    Finished `release` profile [optimized] target(s) in 0.02s
 [INFO]: Installing wasm-bindgen...
 [INFO]: Optimizing wasm binaries with `wasm-opt`...
-[INFO]: :-) Done in 1.54s
+[INFO]: :-) Done in 1.39s
 [INFO]: :-) Your wasm pkg is ready to publish at E:\AI接单\Clawhunt-2\delivery\work\21955\qimu-pivot-wasm\build\wasm-ref-web.
 [build] assembling web app
 npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-added 62 packages in 2s
+added 62 packages in 11s
 rendering chunks...
 computing gzip size...
 dist/index.html                            0.40 kB │ gzip:  0.31 kB
@@ -102,5 +102,5 @@ dist/assets/pivot.worker-CmUXmDyM.js       5.75 kB
 dist/assets/pivot_wasm_bg-CsoEn0bR.wasm  250.85 kB
 dist/assets/index-cWeX6PoK.css             1.60 kB │ gzip:  0.76 kB
 dist/assets/index-yGgsXFkK.js            149.77 kB │ gzip: 48.82 kB
-✓ built in 496ms
+✓ built in 414ms
 [build] done: /e/AI接单/Clawhunt-2/delivery/work/21955/qimu-pivot-wasm/build

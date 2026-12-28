@@ -49,7 +49,7 @@
       "artifacts": [
         "verifier/oracle.py (Python 标准库独立实现)",
         "verification/alt_b/cli.mjs (独立 JS 实现)",
-        "verifier/fixtures/make_fixtures.py (7 个夹具) + 运行时随机 seed 的 hidden 夹具",
+        "verifier/fixtures/make_fixtures.py (7 个固定夹具) + 运行时随机 seed 的 hidden 夹具（有效 / CRLF / 坏行）",
         "verifier/bench.mjs + verifier/perf-contract.json + verifier/baseline/ (SHA-256 锁定原版只读 WASM)",
         "verifier/ui/ui.spec.mjs (Playwright 6 用例)",
         "verifier/REVIEW.md"

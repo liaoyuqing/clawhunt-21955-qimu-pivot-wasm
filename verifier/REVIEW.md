@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | 语义正确性 | `oracle.py` + `engine_matrix.py` | 整数 net_minor/quantity（含负退款、-0、±1e9 边界）、COUNT(DISTINCT order_id)、行数、合计、matched_rows、groups_total、truncated、TopN 硬截断、并列按 keys 升序（`f07_ties` 专门构造净值/数量/订单数并列）、全部筛选语义（同维度 OR、跨维度 AND、空数组=无匹配） |
 | 解析与编码 | `f02`、`f03`、`f05`、`f06` | UTF-8 BOM、CRLF、引号内逗号/引号、引号内换行（按契约 order_id 含换行 → `E_ORDER_ID`，并验证其后物理行号仍正确）、8 种错误码、行号为记录起始物理行、坏行按行号全量升序列出、表头错 → `bad_header`、空行跳过 |
-| 交叉实现 | `oracle_suite.py` | 参考 CLI、参考 WASM（Node 驱动 + JS 适配层）、alt_b 三套实现 × 9 夹具 × 17 查询（含运行时随机 seed 的 hidden 有效/坏行夹具）；比较前统一规范化错误 payload（忽略 message 文案），并校验退出码 0/2/3/4 |
+| 交叉实现 | `oracle_suite.py` | 参考 CLI、参考 WASM（Node 驱动 + JS 适配层）、alt_b 三套实现 × 10 个 CSV × 17 查询（7 个固定夹具 + 运行时随机 seed 的 hidden 有效 / CRLF / 坏行夹具）；比较前统一规范化错误 payload（忽略 message 文案），并校验退出码 0/2/3/4 |
 | 导出 | `check_export` + Playwright | 引擎报告 → CSV → 解析回表，与报告逐单元格一致；页面导出下载文件与表格一致 |
 | 性能 | `bench.mjs` | 锁定基线（SHA-256 + 阈值 guard）；同进程交错 7 次取中位数；首查≥8×、切维≥15×、参考解 load≤3000 ms；每次迭代报告一致性 |
 | 交互 | `verifier/ui/ui.spec.mjs` | 上传/载入状态、默认透视与合计、多选筛选（BOM+CRLF 夹具）、TopN 并列、坏行展示、36 万行取消、旧查询结果不覆盖新查询、导出一致性 |
@@ -30,7 +30,7 @@
 
 ## 4. 复核结论
 
-- 功能黄金矩阵：参考 CLI 153/153、参考 WASM 153/153、alt_b 153/153 通过；导出检查 5/5 × 2 引擎通过。
+- 功能黄金矩阵：参考 CLI 170/170、参考 WASM 170/170、alt_b 170/170 通过；导出检查 5/5 × 2 引擎通过。
 - 性能：见 `verification/logs/verifier_run.log`（首查/切维远超门槛，参考解 load 远低于预算）。
 - 变异体：8/8 被杀；其中 m7 由运行时未知 seed 的 hidden 夹具击杀，m8 由 guard 击杀。
 - 页面：6/6 Playwright 用例通过（见日志 `verification/logs/ui_*.log` 或 `verifier_run.log` 中的 UI 段）。

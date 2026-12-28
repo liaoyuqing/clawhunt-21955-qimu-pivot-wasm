@@ -1,10 +1,10 @@
-MUTANTS hidden_seed=8496151 cases=9
-MUTANT m1_drop_row KILLED (caught by f01_basic_lf/q01 (cases=153 failures=79, exit=0 expected_exit=0))
-MUTANT m2_double_count KILLED (caught by f01_basic_lf/q01 (cases=153 failures=79, exit=0 expected_exit=0))
-MUTANT m3_tie_order KILLED (caught by f01_basic_lf/q01 (cases=153 failures=71, exit=0 expected_exit=0))
-MUTANT m4_refund_clamp KILLED (caught by f01_basic_lf/q05 (cases=153 failures=31, exit=0 expected_exit=0))
-MUTANT m5_stale_cache KILLED (caught by f01_basic_lf/q02 (cases=153 failures=80, exit=0 expected_exit=0))
-MUTANT m7_hardcoded KILLED (caught by hidden_valid/q02 (cases=153 failures=16, exit=0 expected_exit=0))
+MUTANTS hidden_seed=780327721 cases=10
+MUTANT m1_drop_row KILLED (caught by f01_basic_lf/q01 (cases=170 failures=95, exit=0 expected_exit=0))
+MUTANT m2_double_count KILLED (caught by f01_basic_lf/q01 (cases=170 failures=95, exit=0 expected_exit=0))
+MUTANT m3_tie_order KILLED (caught by f01_basic_lf/q01 (cases=170 failures=86, exit=0 expected_exit=0))
+MUTANT m4_refund_clamp KILLED (caught by f01_basic_lf/q05 (cases=170 failures=33, exit=0 expected_exit=0))
+MUTANT m5_stale_cache KILLED (caught by f01_basic_lf/q02 (cases=170 failures=96, exit=0 expected_exit=0))
+MUTANT m7_hardcoded KILLED (caught by hidden_valid/q02 (cases=170 failures=32, exit=0 expected_exit=0))
 EXPORT_FAIL f01_basic_lf q05
 EXPORT_FAIL f07_ties q16
 EXPORT_FAIL f02_bom_crlf q01

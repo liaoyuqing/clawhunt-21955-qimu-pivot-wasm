@@ -4,11 +4,11 @@
 
 | 文件 | 产生命令 | 证明什么 |
 | --- | --- | --- |
-| `logs/verifier_run.log` | `bash verifier/run.sh` | 门禁（GUARDS_OK）→ 功能黄金矩阵（参考 CLI / 参考 WASM / alt_b 各 153 例 PASS，导出 5/5 × 2）→ 性能（PERF_OK 及实测数字）→ 页面 6/6 通过 → 末行 `VERIFIER_OK` |
+| `logs/verifier_run.log` | `bash verifier/run.sh` | 门禁（GUARDS_OK）→ 功能黄金矩阵（10 个 CSV × 17 查询：参考 CLI / 参考 WASM / alt_b 各 170 例 PASS，导出 5/5 × 2）→ 性能（PERF_OK 及实测数字）→ 页面 6/6 通过 → 末行 `VERIFIER_OK` |
 | `logs/run_mutants.log` | `bash verifier/run_mutants.sh` | 8 个错误实现/篡改逐个 KILLED，末行 `MUTANTS_KILLED 8/8` |
 | `logs/repro_verifier.log` | `bash scripts/verify.sh` | 两次全新构建的 wasm SHA-256 与黄金输出摘要一致，末行 `REPRODUCIBLE` |
 | `logs/repro_build_1.log`, `logs/repro_build_2.log` | `scripts/build.sh`（由 verify.sh 调用） | 两次构建的完整输出（cargo test、cargo build、wasm-pack、npm ci、vite build） |
-| `logs/repro_digest_1.log`, `logs/repro_digest_2.log`, `logs/repro_hashes_1.txt`, `logs/repro_hashes_2.txt` | `verifier/golden_digest.py` | 固定 `HIDDEN_SEED=424242` 下参考 CLI 在 9 夹具 × 17 查询上的规范化输出摘要 |
+| `logs/repro_digest_1.log`, `logs/repro_digest_2.log`, `logs/repro_hashes_1.txt`, `logs/repro_hashes_2.txt` | `verifier/golden_digest.py` | 固定 `HIDDEN_SEED=424242` 下参考 CLI 在 10 夹具 × 17 查询上的规范化输出摘要 |
 | `ac-evidence.json` | 手工维护的索引 | AC1–AC5 与题包产物、证据文件、复核命令的机器可读对照 |
 | `alt_b/cli.mjs` | 手写独立实现 | 另一套内部结构完全不同的正确实现（功能矩阵 153/153 通过） |
 

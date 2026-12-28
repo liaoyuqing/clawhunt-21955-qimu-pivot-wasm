@@ -50,8 +50,8 @@ Windows Git Bash 下同样可用（本次交付即用 Git Bash 实跑）；`PYTH
 | 检查 | 命令 | 结果 | 退出码 |
 | --- | --- | --- | --- |
 | 锁定门禁 | `python verifier/guard_check.py` | `GUARDS_OK baseline files=2 thresholds locked` | 0 |
-| 功能黄金矩阵 | `python verifier/oracle_suite.py` | 9 个 CSV（含 2 个运行时随机 seed 的 hidden）× 17 个查询 × 参考 CLI / 参考 WASM / alt_b 全部 PASS（各 153 例）；导出与表一致 5/5 × 2 引擎 | 0 |
-| 性能基准 | `node verifier/bench.mjs` | 首查 52.57×（1217.06 ms → 23.15 ms）、切维 100.92×（1147.56 ms → 11.37 ms），门槛 8× / 15×；参考解 load_csv 中位数 323.15 ms（预算 3000 ms） | 0 |
+| 功能黄金矩阵 | `python verifier/oracle_suite.py` | 10 个 CSV（7 个固定夹具 + 3 个运行时随机 seed 的 hidden：有效 / CRLF / 坏行）× 17 个查询 × 参考 CLI / 参考 WASM / alt_b 全部 PASS（各 170 例）；导出与表一致 5/5 × 2 引擎 | 0 |
+| 性能基准 | `node verifier/bench.mjs` | 首查 54.45×（950.44 ms → 17.46 ms）、切维 93.43×（861.55 ms → 9.22 ms），门槛 8× / 15×；参考解 load_csv 中位数 255.37 ms（预算 3000 ms） | 0 |
 | 变异体 | `python verifier/run_mutants.py` | `MUTANTS_KILLED 8/8` | 0 |
 | 页面测试 | `bash verifier/ui/run_ui.sh` | 6 项 Playwright 用例通过，`UI_OK` | 0 |
 | 复现 | `bash scripts/verify.sh` | 见 verification/logs/repro_*.log | 0 |
@@ -102,4 +102,4 @@ cd web && npm ci && npm run build
 2. verifier 的断言由同一交付代理（AI）按契约独立设计（Python oracle / JS alt_b / Rust 参考解三种实现互不共享代码），**没有外部人类工程师签字**；见 `verifier/REVIEW.md`。
 3. 未提交 36 万行 CSV（可由生成器确定复现）；仓库不包含 node_modules/target/build。
 4. 页面取消采用“Worker 分块 + 事件循环让出”而非 SharedArrayBuffer，兼容普通静态部署；取消窗口依赖分块让出（测试中已验证）。
-5. `query-contract.md` 中 order_id 禁止控制字符（含换行），因此“引号内换行”的合法数据只能出现在坏行测试中（`f03_quoted_newlines.csv` 预期 `bad_rows`）。
+5. `query-contract.md` 中 order_id 禁止控制字符（含换行），因此“引号内换行”的数据只出现在坏行夹具 `f03_quoted_newlines.csv`（预期 `bad_rows` 且后续行号正确）；仓库文本统一 LF，CRLF 换行覆盖由运行时生成的 `hidden_crlf` 夹具保证（`f02` 保留 BOM 与引号字段）。
