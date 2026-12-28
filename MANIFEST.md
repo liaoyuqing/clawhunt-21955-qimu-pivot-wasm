@@ -5,6 +5,7 @@
 校验：`python tools/check_package.py` 预期 `PACKAGE_OK`；`python tools/check_provenance.py` 预期 `PROVENANCE_OK`。
 
 ```text
+8f265e77956fc04fa5bc0a6268bcf05419c6fabd436dac39b3e5d8453bcae8a6  .gitattributes
 0c7d20c0bd9ef858f061adaa03ef99916d42821c5ab3e2e409d32bca8fb2b72e  .gitignore
 0c835b88ea0c2bd9eb95d2260e8dc2c7c629c73962df2562c49632739ee89f12  Dockerfile
 0b89fba955c707b585848343087605ce2ad4350d4afe1c343e8ecb965c964b6f  README.md
@@ -115,5 +116,5 @@ e80de3f991841a3c1620f42659c4bc8d717189cb62c6142a632365597849115c  workspace/web/
 3ef5e58cd55e57f524139e6d7fc51726eee1d53be20f87541ba0a6abb9da7ec2  workspace/web/vite.config.js
 ```
 
-文件数：108
+文件数：109
 

@@ -13,6 +13,7 @@
 
 | 路径 | 类别 | 作者/来源 | 来源说明 | 许可证 | 改动/备注 | SHA-256 |
 | --- | --- | --- | --- | --- | --- | --- |
+| `.gitattributes` | 包说明/清单 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 无 | `8f265e77956fc04fa5bc0a6268bcf05419c6fabd436dac39b3e5d8453bcae8a6` |
 | `.gitignore` | 包说明/清单 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 无 | `0c7d20c0bd9ef858f061adaa03ef99916d42821c5ab3e2e409d32bca8fb2b72e` |
 | `Dockerfile` | 固定版本构建镜像定义 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 未在本次交付中实际 docker build（见 README 已知限制） | `0c835b88ea0c2bd9eb95d2260e8dc2c7c629c73962df2562c49632739ee89f12` |
 | `README.md` | 包说明/清单 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 无 | `0b89fba955c707b585848343087605ce2ad4350d4afe1c343e8ecb965c964b6f` |
