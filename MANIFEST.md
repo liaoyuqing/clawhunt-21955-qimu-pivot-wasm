@@ -5,7 +5,7 @@
 校验：`python tools/check_package.py` 预期 `PACKAGE_OK`；`python tools/check_provenance.py` 预期 `PROVENANCE_OK`。
 
 ```text
-8f265e77956fc04fa5bc0a6268bcf05419c6fabd436dac39b3e5d8453bcae8a6  .gitattributes
+50bfe24b3bfac2e17a65a044c4c058d4eff34ac18374baf91ac8f1ece9bd6e88  .gitattributes
 0c7d20c0bd9ef858f061adaa03ef99916d42821c5ab3e2e409d32bca8fb2b72e  .gitignore
 0c835b88ea0c2bd9eb95d2260e8dc2c7c629c73962df2562c49632739ee89f12  Dockerfile
 0b89fba955c707b585848343087605ce2ad4350d4afe1c343e8ecb965c964b6f  README.md

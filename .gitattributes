@@ -1,4 +1,7 @@
 * text=auto eol=lf
+verifier/fixtures/** -text
+verification/** -text
+verifier/baseline/** -text
 *.wasm binary
 *.exe binary
 *.png binary
