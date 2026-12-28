@@ -1,0 +1,39 @@
+== [0/4] guards: locked baseline + locked thresholds ==
+GUARDS_OK baseline files=2 thresholds locked
+== [1/4] functional golden matrix (oracle vs ref CLI / ref WASM / alt_b) ==
+SUITE fixtures=9 queries=17 hidden_seed=85116020
+ENGINE ref_cli PASS cases=153
+ENGINE ref_wasm PASS cases=153
+ENGINE alt_b PASS cases=153
+EXPORT ref_cli PASS checks=5
+EXPORT alt_b PASS checks=5
+VERIFIER_FUNCTIONAL_OK
+== [2/4] performance (interleaved 7 runs, locked baseline) ==
+BENCH rows=360000 iterations=7 warmup=1
+BENCH first:  baseline_median_ms=1217.06 reference_median_ms=23.15 speedup=52.57
+BENCH switch: baseline_median_ms=1147.56 reference_median_ms=11.37 speedup=100.92
+BENCH reference load_csv median_ms=323.15 (budget 3000)
+PERF_OK first_speedup=52.57 switch_speedup=100.92
+== [3/4] web UI (Playwright) ==
+npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[2m[WebServer] [22mnpm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[2m[WebServer] [22m(node:37236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:14944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 ui.spec.mjs:42:1 › upload, default pivot, totals (1.2s)
+  ok 2 ui.spec.mjs:57:1 › multi-select filters and top_n override (BOM + CRLF fixture) (825ms)
+  ok 3 ui.spec.mjs:72:1 › TopN tie-break by key ascending and CSV export equals table (1.9s)
+  ok 4 ui.spec.mjs:94:1 › bad rows are reported with line numbers, table not replaced (264ms)
+  ok 5 ui.spec.mjs:107:1 › cancel on 360k rows and then run to completion (3.1s)
+  ok 6 ui.spec.mjs:134:1 › starting a new query while one is running: stale result never wins (3.2s)
+
+  6 passed (15.6s)
+UI_OK
+== [4/4] all checks passed ==
+VERIFIER_OK

@@ -1,0 +1,1 @@
+{"contract":"qimu-pivot-query/v1","group_by":["region","category"],"top_n":2,"order_by":"net_minor","direction":"desc"}

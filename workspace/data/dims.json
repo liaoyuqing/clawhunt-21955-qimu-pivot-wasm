@@ -1,0 +1,29 @@
+{
+  "contract": "qimu-dims/v1",
+  "stores": [
+    {"code": "S01", "name": "人民广场店", "region": "华东"},
+    {"code": "S02", "name": "静安寺店", "region": "华东"},
+    {"code": "S03", "name": "徐家汇店", "region": "华东"},
+    {"code": "S04", "name": "中关村店", "region": "华北"},
+    {"code": "S05", "name": "望京店", "region": "华北"},
+    {"code": "S06", "name": "国贸店", "region": "华北"},
+    {"code": "S07", "name": "天河城店", "region": "华南"},
+    {"code": "S08", "name": "深圳湾店", "region": "华南"},
+    {"code": "S09", "name": "珠江新城店", "region": "华南"},
+    {"code": "S10", "name": "春熙路店", "region": "西南"},
+    {"code": "S11", "name": "宽窄巷子店", "region": "西南"},
+    {"code": "S12", "name": "解放碑店", "region": "西南"}
+  ],
+  "categories": [
+    {"code": "C01", "name": "饮料"},
+    {"code": "C02", "name": "零食"},
+    {"code": "C03", "name": "日配"},
+    {"code": "C04", "name": "日用"},
+    {"code": "C05", "name": "生鲜"}
+  ],
+  "channels": [
+    {"code": "app", "name": "自有应用"},
+    {"code": "mini", "name": "小程序"},
+    {"code": "pos", "name": "门店收银"}
+  ]
+}

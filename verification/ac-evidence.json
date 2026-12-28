@@ -1,0 +1,101 @@
+{
+  "pid": 21955,
+  "identity": "Kestrel",
+  "package": "qimu-pivot-wasm",
+  "note": "证据路径相对于题包根目录；所有日志为本次交付实跑产生。",
+  "ac": [
+    {
+      "id": 1,
+      "criterion": "一道完整的「Rust + WASM·性能优化」题：任务说明、初始 workspace、参考解、verifier 齐全。",
+      "artifacts": [
+        "brief/task.md",
+        "brief/query-contract.md",
+        "brief/feedback-r1.md",
+        "brief/feedback-r2.md",
+        "brief/feedback-r3.md",
+        "workspace/ (crates/pivot-core, pivot-cli, pivot-wasm, web, tools/gen_sales.py, data/dims.json, Cargo.lock, package-lock.json)",
+        "solution/ (crates + web 参考解, README.md)",
+        "verifier/ (oracle.py, fixtures/, mutants/, bench.mjs, ui/, baseline/, run.sh, run_mutants.sh, REVIEW.md)",
+        "PROVENANCE.md, THIRD_PARTY_NOTICES.md, MANIFEST.md, Dockerfile"
+      ],
+      "evidence": [
+        "verification/logs/verifier_run.log",
+        "verification/logs/run_mutants.log"
+      ],
+      "reproduce": "bash scripts/build.sh && bash verifier/run.sh && bash verifier/run_mutants.sh"
+    },
+    {
+      "id": 2,
+      "criterion": "环境能独立启动并稳定复现。",
+      "artifacts": [
+        "Dockerfile (rust:1.83.0-bookworm 与 node:20.18.1-bookworm 以 digest 固定；wasm-pack 0.13.1；Playwright 1.49.1)",
+        "workspace/rust-toolchain.toml (1.83.0 + wasm32-unknown-unknown)",
+        "workspace/Cargo.lock, workspace/web/package-lock.json, solution/web/package-lock.json, verifier/ui/package-lock.json",
+        "scripts/build.sh, scripts/verify.sh, verifier/golden_digest.py"
+      ],
+      "evidence": [
+        "verification/logs/repro_build_1.log",
+        "verification/logs/repro_build_2.log",
+        "verification/logs/repro_digest_1.log",
+        "verification/logs/repro_digest_2.log",
+        "verification/logs/repro_verifier.log"
+      ],
+      "reproduce": "bash scripts/verify.sh  # 预期末行 REPRODUCIBLE",
+      "limitation": "Dockerfile 未在本次会话实际 docker build；本机实跑环境为 Rust 1.83.0 / Node 22.22.2 / Python 3.11.9。"
+    },
+    {
+      "id": 3,
+      "criterion": "verifier 由工程师独立设计复核，覆盖功能与回归，含正确性检查，适用时含性能/交互。",
+      "artifacts": [
+        "verifier/oracle.py (Python 标准库独立实现)",
+        "verification/alt_b/cli.mjs (独立 JS 实现)",
+        "verifier/fixtures/make_fixtures.py (7 个夹具) + 运行时随机 seed 的 hidden 夹具",
+        "verifier/bench.mjs + verifier/perf-contract.json + verifier/baseline/ (SHA-256 锁定原版只读 WASM)",
+        "verifier/ui/ui.spec.mjs (Playwright 6 用例)",
+        "verifier/REVIEW.md"
+      ],
+      "evidence": [
+        "verification/logs/verifier_run.log",
+        "verification/ac-evidence.json"
+      ],
+      "reproduce": "bash verifier/run.sh  # 预期末行 VERIFIER_OK",
+      "limitation": "断言与参考解作者同为本次交付代理（AI），无外部人类工程师签字；REVIEW.md 如实声明。"
+    },
+    {
+      "id": 4,
+      "criterion": "不完整实现与规避测试不通过；不同正确实现均通过。",
+      "artifacts": [
+        "verifier/mutants/m1_drop_row.py (漏行)",
+        "verifier/mutants/m2_double_count.py (重复计数)",
+        "verifier/mutants/m3_tie_order.py (并列序错)",
+        "verifier/mutants/m4_refund_clamp.py (退款截零)",
+        "verifier/mutants/m5_stale_cache.py (缓存旧结果)",
+        "verifier/mutants/m6_export.py (导出与表不一致)",
+        "verifier/mutants/m7_hardcoded.py (硬编码样例，被 hidden 数据击杀)",
+        "verifier/guard_check.py + verifier/run_mutants.py (m8 篡改基线/阈值)",
+        "verification/alt_b/cli.mjs (另一种正确实现)"
+      ],
+      "evidence": [
+        "verification/logs/run_mutants.log",
+        "verification/logs/verifier_run.log"
+      ],
+      "reproduce": "bash verifier/run_mutants.sh  # 预期末行 MUTANTS_KILLED 8/8；bash verifier/run.sh 中 ALT_B PASS"
+    },
+    {
+      "id": 5,
+      "criterion": "附来源与授权说明。",
+      "artifacts": [
+        "PROVENANCE.md (逐文件作者/来源/许可证/SHA-256)",
+        "THIRD_PARTY_NOTICES.md (直接依赖 + MIT/BSD-3/Apache-2.0 原文)",
+        "workspace/tools/gen_sales.py (seed 12942 合成数据)",
+        "MANIFEST.md"
+      ],
+      "evidence": [
+        "verification/logs/check_provenance.log",
+        "verification/logs/check_package.log"
+      ],
+      "reproduce": "python tools/check_provenance.py  # PROVENANCE_OK; python tools/check_package.py  # PACKAGE_OK",
+      "statement": "全部品牌/门店/订单/金额虚构；不包含真实经营数据、有效凭证、个人隐私或无权对外交付的第三方内容；原创内容以 MIT 发布并明确授权用于 AI 模型训练与评测、改写加工及再分发。"
+    }
+  ]
+}

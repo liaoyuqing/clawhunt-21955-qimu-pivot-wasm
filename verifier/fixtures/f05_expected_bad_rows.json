@@ -1,0 +1,54 @@
+[
+ {
+  "line": 3,
+  "code": "E_STORE"
+ },
+ {
+  "line": 4,
+  "code": "E_CATEGORY"
+ },
+ {
+  "line": 5,
+  "code": "E_CHANNEL"
+ },
+ {
+  "line": 7,
+  "code": "E_MONTH"
+ },
+ {
+  "line": 8,
+  "code": "E_MONTH"
+ },
+ {
+  "line": 9,
+  "code": "E_NET_MINOR"
+ },
+ {
+  "line": 11,
+  "code": "E_NET_MINOR"
+ },
+ {
+  "line": 12,
+  "code": "E_QUANTITY"
+ },
+ {
+  "line": 13,
+  "code": "E_QUANTITY"
+ },
+ {
+  "line": 15,
+  "code": "E_FIELDS"
+ },
+ {
+  "line": 16,
+  "code": "E_ORDER_ID"
+ },
+ {
+  "line": 17,
+  "code": "E_FIELDS"
+ },
+ {
+  "line": 20,
+  "code": "E_ORDER_ID"
+ }
+]

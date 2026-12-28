@@ -1,0 +1,14 @@
+{
+  "contract": "qimu-perf/v1",
+  "description": "Performance contract for the 360k-row dataset. Timings exclude load_csv for the 'first query' figure (load time is measured separately).",
+  "dataset_rows": 360000,
+  "seed": 12942,
+  "iterations": 7,
+  "warmup": 1,
+  "first_query_speedup_min": 8,
+  "switch_query_speedup_min": 15,
+  "max_load_ms": 3000,
+  "baseline_wasm_sha256": "f4995968609adaeb2834bc30eb7063d0ae5f3f0db0cf39c74c781fe2f4f138f1",
+  "first_query": "q01",
+  "switch_query": "q02"
+}

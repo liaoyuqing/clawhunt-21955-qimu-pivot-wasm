@@ -1,0 +1,12 @@
+build/
+target/
+**/target/
+node_modules/
+**/node_modules/
+__pycache__/
+*.pyc
+dist/
+verifier/ui/test-results/
+verifier/ui/playwright-report/
+.cache/
+*.tmp

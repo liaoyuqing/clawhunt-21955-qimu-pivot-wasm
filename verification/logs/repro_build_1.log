@@ -1,0 +1,106 @@
+[build] data: generating 360k rows (seed 12942) if missing
+[build] assembling reference workspace (workspace + solution overlay)
+[build] cargo test -p pivot-core (reference)
+test tests::rejects_bad_query ... ok
+test tests::parses_sample_and_aggregates ... ok
+test tests::reports_bad_rows_with_lines ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests pivot_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[build] cargo build --release -p pivot-cli (reference)
+warning: field `order_map` is never read
+   --> crates\pivot-core\src\lib.rs:818:5
+    |
+809 | pub struct Index {
+    |            ----- field in this struct
+...
+818 |     order_map: HashMap<String, u32>,
+    |     ^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `pivot-core` (lib) generated 1 warning
+   Compiling pivot-cli v1.0.0 (E:\AI接单\Clawhunt-2\delivery\work\21955\qimu-pivot-wasm\build\solution-ws\crates\pivot-cli)
+    Finished `release` profile [optimized] target(s) in 1.30s
+[build] wasm-pack nodejs build (reference)
+[INFO]: Checking for the Wasm target...
+[INFO]: Compiling to Wasm...
+   Compiling proc-macro2 v1.0.113
+   Compiling quote v1.0.47
+   Compiling wasm-bindgen-shared v0.2.92
+   Compiling bumpalo v3.20.4
+   Compiling log v0.4.35
+   Compiling once_cell v1.21.4
+   Compiling wasm-bindgen v0.2.92
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling cfg-if v1.0.5
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling syn v2.0.119
+   Compiling syn v3.0.12
+   Compiling serde_derive v1.0.230
+   Compiling wasm-bindgen-backend v0.2.92
+   Compiling wasm-bindgen-macro-support v0.2.92
+   Compiling wasm-bindgen-macro v0.2.92
+   Compiling pivot-core v1.0.0 (E:\AI接单\Clawhunt-2\delivery\work\21955\qimu-pivot-wasm\build\solution-ws\crates\pivot-core)
+warning: field `order_map` is never read
+   --> crates\pivot-core\src\lib.rs:818:5
+    |
+809 | pub struct Index {
+    |            ----- field in this struct
+...
+818 |     order_map: HashMap<String, u32>,
+    |     ^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+   Compiling js-sys v0.3.69
+warning: `pivot-core` (lib) generated 1 warning
+   Compiling pivot-wasm v1.0.0 (E:\AI接单\Clawhunt-2\delivery\work\21955\qimu-pivot-wasm\build\solution-ws\crates\pivot-wasm)
+    Finished `release` profile [optimized] target(s) in 12.69s
+[INFO]: Installing wasm-bindgen...
+[INFO]: Optimizing wasm binaries with `wasm-opt`...
+[INFO]: :-) Done in 14.16s
+[INFO]: :-) Your wasm pkg is ready to publish at E:\AI接单\Clawhunt-2\delivery\work\21955\qimu-pivot-wasm\build\wasm-ref-node.
+[build] wasm-pack web build (reference)
+[INFO]: Checking for the Wasm target...
+[INFO]: Compiling to Wasm...
+warning: field `order_map` is never read
+   --> crates\pivot-core\src\lib.rs:818:5
+    |
+809 | pub struct Index {
+    |            ----- field in this struct
+...
+818 |     order_map: HashMap<String, u32>,
+    |     ^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` on by default
+
+warning: `pivot-core` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 0.03s
+[INFO]: Installing wasm-bindgen...
+[INFO]: Optimizing wasm binaries with `wasm-opt`...
+[INFO]: :-) Done in 1.74s
+[INFO]: :-) Your wasm pkg is ready to publish at E:\AI接单\Clawhunt-2\delivery\work\21955\qimu-pivot-wasm\build\wasm-ref-web.
+[build] assembling web app
+npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 62 packages in 3s
+rendering chunks...
+computing gzip size...
+dist/index.html                            0.40 kB │ gzip:  0.31 kB
+dist/assets/pivot.worker-CmUXmDyM.js       5.75 kB
+dist/assets/pivot_wasm_bg-CsoEn0bR.wasm  250.85 kB
+dist/assets/index-cWeX6PoK.css             1.60 kB │ gzip:  0.76 kB
+dist/assets/index-yGgsXFkK.js            149.77 kB │ gzip: 48.82 kB
+✓ built in 540ms
+[build] done: /e/AI接单/Clawhunt-2/delivery/work/21955/qimu-pivot-wasm/build

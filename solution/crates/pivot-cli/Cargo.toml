@@ -1,0 +1,13 @@
+[package]
+name = "pivot-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "pivot-cli"
+path = "src/main.rs"
+
+[dependencies]
+pivot-core = { path = "../pivot-core" }
+serde_json = "1.0"

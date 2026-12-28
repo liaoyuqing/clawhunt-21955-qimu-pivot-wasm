@@ -1,0 +1,215 @@
+{
+ "queries": {
+  "q01": {
+   "contract": "qimu-pivot-query/v1",
+   "group_by": [
+    "region",
+    "category"
+   ],
+   "top_n": 2,
+   "order_by": "net_minor",
+   "direction": "desc"
+  },
+  "q02": {
+   "group_by": [
+    "store",
+    "month"
+   ],
+   "filters": {
+    "region": [
+     "华东",
+     "华北"
+    ]
+   },
+   "order_by": "orders",
+   "direction": "desc",
+   "top_n": 5
+  },
+  "q03": {
+   "group_by": [
+    "channel"
+   ]
+  },
+  "q04": {
+   "group_by": [
+    "month"
+   ],
+   "filters": {
+    "channel": [
+     "app",
+     "pos"
+    ],
+    "region": [
+     "华南",
+     "西南"
+    ]
+   },
+   "order_by": "quantity",
+   "direction": "asc"
+  },
+  "q05": {
+   "group_by": [
+    "region",
+    "category",
+    "channel",
+    "month",
+    "store"
+   ],
+   "order_by": "net_minor",
+   "direction": "desc"
+  },
+  "q06": {
+   "group_by": [
+    "category"
+   ],
+   "filters": {
+    "month": [
+     "2025-01",
+     "2025-02"
+    ]
+   },
+   "top_n": 3,
+   "order_by": "quantity",
+   "direction": "desc"
+  },
+  "q07": {
+   "group_by": [
+    "region"
+   ],
+   "filters": {
+    "region": []
+   },
+   "order_by": "net_minor",
+   "direction": "desc",
+   "top_n": 5
+  },
+  "q08": {
+   "group_by": [
+    "store"
+   ],
+   "filters": {
+    "store": [
+     "S01",
+     "S04",
+     "S07",
+     "S10"
+    ]
+   },
+   "order_by": "net_minor",
+   "direction": "asc",
+   "top_n": 4
+  },
+  "q09": {
+   "group_by": [
+    "category",
+    "channel"
+   ],
+   "filters": {
+    "category": [
+     "C01",
+     "C02",
+     "C03"
+    ]
+   },
+   "order_by": "orders",
+   "direction": "asc",
+   "top_n": 6
+  },
+  "q10": {
+   "group_by": [
+    "month"
+   ],
+   "top_n": 4,
+   "order_by": "net_minor",
+   "direction": "desc"
+  },
+  "q11": {
+   "group_by": [
+    "region",
+    "month"
+   ],
+   "filters": {
+    "channel": [
+     "mini"
+    ]
+   }
+  },
+  "q12": {
+   "group_by": [
+    "store"
+   ],
+   "filters": {
+    "region": [
+     "华东"
+    ]
+   },
+   "order_by": "quantity",
+   "direction": "desc",
+   "top_n": 3
+  },
+  "q13": {
+   "group_by": [
+    "region",
+    "category"
+   ],
+   "filters": {
+    "channel": [
+     "app",
+     "mini",
+     "pos"
+    ]
+   },
+   "order_by": "net_minor",
+   "direction": "asc",
+   "top_n": 7
+  },
+  "q14": {
+   "group_by": [
+    "store",
+    "category"
+   ],
+   "filters": {
+    "month": [
+     "2025-06",
+     "2025-07",
+     "2025-08"
+    ]
+   },
+   "order_by": "orders",
+   "direction": "desc",
+   "top_n": 8
+  },
+  "q15": {
+   "group_by": [
+    "category"
+   ],
+   "filters": {
+    "region": [
+     "华北",
+     "华东",
+     "华南",
+     "西南"
+    ]
+   },
+   "order_by": "net_minor",
+   "direction": "desc",
+   "top_n": 5
+  },
+  "q16": {
+   "group_by": [
+    "channel"
+   ],
+   "order_by": "net_minor",
+   "direction": "desc",
+   "top_n": 2
+  },
+  "q17": {
+   "group_by": [
+    "region"
+   ],
+   "order_by": "net_minor",
+   "direction": "desc",
+   "top_n": 1
+  }
+ }
+}
