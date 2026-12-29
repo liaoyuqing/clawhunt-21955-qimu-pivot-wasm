@@ -4,7 +4,7 @@ import { reportToCsv } from './engine/rules.js';
 const DIMS = ['store', 'region', 'category', 'channel', 'month'];
 const MONTHS = [];
 for (let y = 2024; y <= 2025; y++) for (let m = 1; m <= 12; m++) MONTHS.push(y + '-' + String(m).padStart(2, '0'));
-const STEP_ROWS = 4096;
+const STEP_ROWS = 512;
 
 export default function App() {
   const workerRef = useRef(null);

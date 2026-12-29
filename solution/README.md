@@ -10,7 +10,7 @@
 | `crates/pivot-wasm/src/lib.rs` | 单例 `Engine`；保留 6 个既有导出，新增 `query_begin/query_step/query_cancel` |
 | `crates/pivot-cli/src/main.rs` | 未改（继续调用 `execute_json`，行为/退出码不变） |
 | `web/src/engine/pivot.js` | 新适配层：`query` 一次在 Rust 完成，只回传最终报告 JSON |
-| `web/src/workers/pivot.worker.js` | `query_begin` → 每 4096 行 `query_step` + `await setTimeout(0)` 让出事件循环；`cancel` 与新 `run` 通过 generation 终止旧循环 |
+| `web/src/workers/pivot.worker.js` | `query_begin` → 每 512 行 `query_step` + `await setTimeout(0)` 让出事件循环（小分块提高取消响应性）；`cancel` 与新 `run` 通过 generation 终止旧循环 |
 | `web/src/App.jsx` | 全量维度/筛选多选、TopN、进度、取消、导出、错误展示；`runIdRef` 丢弃过期回调 |
 | `web/src/engine/rules.js` | 与 workspace 相同（复用 `reportToCsv` 与查询校验） |
 
@@ -25,9 +25,9 @@
 
 ## 实测（本机 Windows，日志见 ../verification/logs/）
 
-- 360k 行、查询 q01 首查：基线中位数 950.44 ms → 参考解 17.46 ms（54.45×）；
-- 已载入后切维（q02）：861.55 ms → 9.22 ms（93.43×）；
-- `load_csv` 建索引中位数 255.37 ms（预算 3000 ms）；
+- 360k 行、查询 q01 首查：基线中位数 935.69 ms → 参考解 17.84 ms（52.46×）；
+- 已载入后切维（q02）：820.42 ms → 9.63 ms（85.19×）；
+- `load_csv` 建索引中位数 254.86 ms（预算 3000 ms）；
 - 功能黄金矩阵参考 CLI / 参考 WASM / alt_b 各 153 例全过；8/8 变异体被杀；页面 6 项通过。
 
 （重跑 `verifier/run.sh` 会用实测值刷新 `verification/logs/`。）

@@ -16,7 +16,7 @@
 | `.gitattributes` | 包说明/清单 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 无 | `50bfe24b3bfac2e17a65a044c4c058d4eff34ac18374baf91ac8f1ece9bd6e88` |
 | `.gitignore` | 包说明/清单 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 无 | `0c7d20c0bd9ef858f061adaa03ef99916d42821c5ab3e2e409d32bca8fb2b72e` |
 | `Dockerfile` | 固定版本构建镜像定义 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 未在本次交付中实际 docker build（见 README 已知限制） | `0c835b88ea0c2bd9eb95d2260e8dc2c7c629c73962df2562c49632739ee89f12` |
-| `README.md` | 包说明/清单 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 无 | `3244fdf3143ba1f73e41a019876e2aee1f2e0faf6c6219ff2db03f3186f5768f` |
+| `README.md` | 包说明/清单 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 无 | `153bb38c79977ef46e101e41855b82a46054d1d29c41b3c8dea18e436e90784a` |
 | `THIRD_PARTY_NOTICES.md` | 包说明/清单 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 无 | `1a38dd20c417e6271e4eb51d74cd02ca247715dcc4e00a5cc32ee4d98b804bcb` |
 | `brief/feedback-r1.md` | 题面文档 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT（包内容） | 无 | `0a3374bf45651db6e8e7d2d247dda42e1bed87353ff5c5ba4e531efe7f46dd9e` |
 | `brief/feedback-r2.md` | 题面文档 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT（包内容） | 无 | `f4dfe80ff04963bcfd847e013eef8e5ac522c0ed01a5ba2e8e715b242bbd28b0` |
@@ -25,7 +25,7 @@
 | `brief/task.md` | 题面文档 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT（包内容） | 无 | `794853e83029e4f8bf6f0151541a45182dbfe44be042153d246fa2982cf91605` |
 | `scripts/build.sh` | 构建/校验脚本 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 无 | `e37c535a2af695cc24dee1f34eadb3490776e2cb4785c4c6959add1e89391ea1` |
 | `scripts/verify.sh` | 构建/校验脚本 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 无 | `ae247bee3da91c13c46fdc65fc95546a06f6c2898bf86875379fc51e7fc8d08f` |
-| `solution/README.md` | 参考解源码（Rust 列式索引 / Worker / 页面） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 未复用任何旧题代码 | `bd3f5becdf086771e311abd3d81fb8e880edfab36c95242f43a0a455ff641cb2` |
+| `solution/README.md` | 参考解源码（Rust 列式索引 / Worker / 页面） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 未复用任何旧题代码 | `c4516bdd7ceddaee59e6313724b3ed2c45bcad96ff22f65ec07807ee3ac4ae45` |
 | `solution/crates/pivot-cli/Cargo.toml` | 参考解源码（Rust 列式索引 / Worker / 页面） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 未复用任何旧题代码 | `6674868168c98da80a69e5e64b94d0a00c54f931e8e879cd76192846f930afc2` |
 | `solution/crates/pivot-cli/src/main.rs` | 参考解源码（Rust 列式索引 / Worker / 页面） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 未复用任何旧题代码 | `31f715ac8543e0d2015a7bff38c3e30d8cfcc64ab21e35135c4a38c6563f2308` |
 | `solution/crates/pivot-core/Cargo.toml` | 参考解源码（Rust 列式索引 / Worker / 页面） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 未复用任何旧题代码 | `8d13dee15f586388240eb9c34742e6379abf855ec15300c841b7d3aa2aeb2afb` |
@@ -34,10 +34,10 @@
 | `solution/crates/pivot-wasm/src/lib.rs` | 参考解源码（Rust 列式索引 / Worker / 页面） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 未复用任何旧题代码 | `857bfc0c01d249ec9e44b3a4f8fcda385e6d46f6fafe36b0f19e111069026814` |
 | `solution/web/package-lock.json` | npm 锁文件 | Kestrel delivery-21955（AI 代理）生成 | npm registry 解析结果 | 记录第三方依赖（MIT/Apache-2.0/BSD） | 锁定依赖版本 | `d04b76620f8d3d1e15f13363810fd90fba448a56ffb0411b814031626358723a` |
 | `solution/web/package.json` | 参考解源码（Rust 列式索引 / Worker / 页面） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 未复用任何旧题代码 | `7723bfb15694eb67d8a0de23717c31e47f92d458e24f928b735a3a128e51af13` |
-| `solution/web/src/App.jsx` | 参考解源码（Rust 列式索引 / Worker / 页面） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 未复用任何旧题代码 | `d774d71835607db32bcbef9e5d12094c29184ef5511b6f0aa6f3e0481afede35` |
+| `solution/web/src/App.jsx` | 参考解源码（Rust 列式索引 / Worker / 页面） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 未复用任何旧题代码 | `0b7a30294bf81ffb34074a5c829ef752a47ec517e72d5017760699eba70d9d1b` |
 | `solution/web/src/engine/pivot.js` | 参考解源码（Rust 列式索引 / Worker / 页面） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 未复用任何旧题代码 | `dde5fc9bf3a728ed2084246ba79e7110773d73ad11ee2d157ec313187c770038` |
 | `solution/web/src/engine/rules.js` | 参考解源码（Rust 列式索引 / Worker / 页面） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 未复用任何旧题代码 | `afb578a115f849d2ab3a7a66f223466325882b98152859b96c34e53c157ab6c5` |
-| `solution/web/src/workers/pivot.worker.js` | 参考解源码（Rust 列式索引 / Worker / 页面） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 未复用任何旧题代码 | `120f27996110be34e19e700bccb12abaacb1a71412f4cc996bf17cc26ab48cac` |
+| `solution/web/src/workers/pivot.worker.js` | 参考解源码（Rust 列式索引 / Worker / 页面） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 未复用任何旧题代码 | `e1056c63302b9b53752ca44a161fbcfd350b11d63a1b95b9a7bec612bf78cd83` |
 | `tools/check_package.py` | 构建/校验脚本 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 无 | `82892300f025ee1c57c74309a54371bbcbf08c1798d1744387de9fe23d2deab7` |
 | `tools/check_provenance.py` | 构建/校验脚本 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 无 | `7f99068e2c23ee0275a964289a12fd0ea8645ec8d3b5bee481423ed9512c919f` |
 | `tools/make_manifest.py` | 构建/校验脚本 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 无 | `738fbe1ca29bfb3ceaf4cb6a53932ebf76ce2a14f9e6df03399e7fc8f3142462` |
@@ -55,9 +55,9 @@
 | `verification/logs/repro_hashes_1.txt` | 实测日志/验证记录 | Kestrel delivery-21955 实跑产生 | 本机真实命令输出 | MIT | 未手工改写数值；仅做路径裁剪（如需要） | `5af99c064ffb7fca8e202b0e8a9ef9bf951d2474548a5217c59c571a074713f0` |
 | `verification/logs/repro_hashes_2.txt` | 实测日志/验证记录 | Kestrel delivery-21955 实跑产生 | 本机真实命令输出 | MIT | 未手工改写数值；仅做路径裁剪（如需要） | `5af99c064ffb7fca8e202b0e8a9ef9bf951d2474548a5217c59c571a074713f0` |
 | `verification/logs/repro_verifier.log` | 实测日志/验证记录 | Kestrel delivery-21955 实跑产生 | 本机真实命令输出 | MIT | 未手工改写数值；仅做路径裁剪（如需要） | `7627fc5fc2845ea970f01d4da2b0564475ff8bcd69266ed9184d66f7d64a1f19` |
-| `verification/logs/run_mutants.log` | 实测日志/验证记录 | Kestrel delivery-21955 实跑产生 | 本机真实命令输出 | MIT | 未手工改写数值；仅做路径裁剪（如需要） | `8cb8e2771186bc61fa8aa704a583018f3a5d6c3eaa6dbf32efd363c8a1fd4e21` |
-| `verification/logs/verifier_run.log` | 实测日志/验证记录 | Kestrel delivery-21955 实跑产生 | 本机真实命令输出 | MIT | 未手工改写数值；仅做路径裁剪（如需要） | `7a0615b23d23cc1f01c827e38772fcd2017ae32adaeaf8c221a41ed5eb03c9b5` |
-| `verifier/REVIEW.md` | verifier（oracle、夹具、变异体、基准、UI 测试） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 按 query-contract.md 独立实现 | `6476e970418d7aac65c2ee3c7fd7db13cd571798cdb1815e111b6f0d2372b5bf` |
+| `verification/logs/run_mutants.log` | 实测日志/验证记录 | Kestrel delivery-21955 实跑产生 | 本机真实命令输出 | MIT | 未手工改写数值；仅做路径裁剪（如需要） | `0fb1426bedecc6d7189e200fbeb769aac29405200549b2eaed6fc2144ad9d757` |
+| `verification/logs/verifier_run.log` | 实测日志/验证记录 | Kestrel delivery-21955 实跑产生 | 本机真实命令输出 | MIT | 未手工改写数值；仅做路径裁剪（如需要） | `b75878d54217d00f5ff5f6099b7b233be0a6a82a01aa21c2f3c217dbd0cf4b0b` |
+| `verifier/REVIEW.md` | verifier（oracle、夹具、变异体、基准、UI 测试） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 按 query-contract.md 独立实现 | `1d892ed1a491814c319314d76193bf167700553860742a264ba22757e1f22070` |
 | `verifier/baseline/SHA256SUMS` | 锁定的原版只读 WASM 基线（nodejs target） | 由 workspace 基线源码构建 | wasm-pack 0.13.1 / Rust 1.83.0 构建产物 | MIT | SHA-256 记录于 SHA256SUMS 与 perf-contract.json | `e0c4f714bec53a7ea92914b04fab44e374341921e08dfc76c66de05105d1acde` |
 | `verifier/baseline/pivot_wasm.d.ts` | 锁定的原版只读 WASM 基线（nodejs target） | 由 workspace 基线源码构建 | wasm-pack 0.13.1 / Rust 1.83.0 构建产物 | MIT | SHA-256 记录于 SHA256SUMS 与 perf-contract.json | `b3fae20d126d8550e9c1e303ed007d3864f474050312867257e83fc948eef91f` |
 | `verifier/baseline/pivot_wasm.js` | 锁定的原版只读 WASM 基线（nodejs target） | 由 workspace 基线源码构建 | wasm-pack 0.13.1 / Rust 1.83.0 构建产物 | MIT | SHA-256 记录于 SHA256SUMS 与 perf-contract.json | `356fed8eb232103042533b9e48a0cbd06ddff724beff39ae6659146501144f55` |
@@ -98,7 +98,7 @@
 | `verifier/ui/package.json` | verifier（oracle、夹具、变异体、基准、UI 测试） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 按 query-contract.md 独立实现 | `678f3054c5afee1f79d344af10ff59e1b54d0e87be3216373384db91693957c0` |
 | `verifier/ui/playwright.config.mjs` | verifier（oracle、夹具、变异体、基准、UI 测试） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 按 query-contract.md 独立实现 | `63a90bf0e8d50327d50b4fd6faf235210223b28af4212360cf9ad39f75f08dcb` |
 | `verifier/ui/run_ui.sh` | verifier（oracle、夹具、变异体、基准、UI 测试） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 按 query-contract.md 独立实现 | `4ebd524c1192fdc10fe43369a4bbe3081db6e1981b98b5c6b86a03ef64be1e3f` |
-| `verifier/ui/ui.spec.mjs` | verifier（oracle、夹具、变异体、基准、UI 测试） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 按 query-contract.md 独立实现 | `f6bef4d5834ec996c6c610c3c9c0d13dfe6e95551b0d5087ca5e4de6d3315b1a` |
+| `verifier/ui/ui.spec.mjs` | verifier（oracle、夹具、变异体、基准、UI 测试） | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 按 query-contract.md 独立实现 | `13cc1b4473e1056725b7115d1b087403c45ccadc9a017c35ee7d76d054679088` |
 | `workspace/Cargo.lock` | 包说明/清单 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 无 | `154afaac0d63587cc767aedaecd9b9e07702ebbe662c68052a13dd155ac3e283` |
 | `workspace/Cargo.toml` | 包说明/清单 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 无 | `bbfd9780ee68dc0d0bb1a9efe1199782847485126c0aa240d64207c9386ce17c` |
 | `workspace/README.md` | 包说明/清单 | Kestrel delivery-21955（AI 代理）原创 | 本包自写 | MIT | 无 | `ad81f7048e2d5e9d071bab1b7e9d9a1f8697f8a560e998bd14baaac8f6a2454a` |

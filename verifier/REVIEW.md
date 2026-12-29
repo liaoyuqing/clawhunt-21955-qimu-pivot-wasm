@@ -27,6 +27,7 @@
 4. 变异体包装器直接 `json.dumps` 输出中文时按 Windows 控制台编码写 stdout，被 UTF-8 读取方误判——改为显式 UTF-8 字节输出；同时把 `MUTANT_STATE_DIR` 透传给子进程，m5 的“旧缓存”现在从第二查询起被判错（首查正确）。
 5. 独立 oracle 初版对空文件的“无表头”路径与 Rust 对齐为 `bad_header`；对 `top_n`/`direction` 的校验顺序按契约固定。
 6. 页面测试曾偶发 `load-status = 载入失败：internal`：页面刚打开时上传的文件可能先于 worker 的 `init`（WASM 初始化 + load_dims）到达，`load_csv` 在模块未初始化时被调用。参考解 worker 已把 `init` 排进与 `load/run` 同一条串行链，`load` 先 `await ensureInit()` 并检查 dims 已载入；页面文件输入在 ready 前置灰。修复后 6/6 页面用例连续多次通过。
+7. 页面取消用例在更快主机上不稳定：36 万行默认查询的分块让出窗口过短，cancel 按钮在点击前已 disabled。修复：参考解 Worker 分块粒度由 4096 行降为 512 行（事件循环让出更频繁，取消响应窗口约 1–3 秒量级；一次性 `query` 与基准计时不受影响）；取消用例改为先用更重的查询（全部 5 维、无 TopN），等待 cancel 按钮 enabled 与进度文本可见后再点击，若极端情况下查询先完成则刷新页面重试，最终必须真实得到 `已取消` 且无结果行，再跑默认查询并与 CLI 结果逐行比对。修复后 `--repeat-each=2` 全量 12/12 通过（含取消用例两次）。
 
 ## 4. 复核结论
 

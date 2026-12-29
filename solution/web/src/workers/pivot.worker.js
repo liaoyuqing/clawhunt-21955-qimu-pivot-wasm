@@ -23,7 +23,7 @@ async function ensureInit() {
 
 async function runQuery(msg) {
   const id = msg.id;
-  const stepRows = msg.stepRows || 4096;
+  const stepRows = msg.stepRows || 512;
   if (msg.gen !== gen) {
     self.postMessage({ type: 'cancelled', id });
     return;

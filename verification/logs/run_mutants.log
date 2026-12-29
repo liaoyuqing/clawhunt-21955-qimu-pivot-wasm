@@ -1,4 +1,4 @@
-MUTANTS hidden_seed=780327721 cases=10
+MUTANTS hidden_seed=546368585 cases=10
 MUTANT m1_drop_row KILLED (caught by f01_basic_lf/q01 (cases=170 failures=95, exit=0 expected_exit=0))
 MUTANT m2_double_count KILLED (caught by f01_basic_lf/q01 (cases=170 failures=95, exit=0 expected_exit=0))
 MUTANT m3_tie_order KILLED (caught by f01_basic_lf/q01 (cases=170 failures=86, exit=0 expected_exit=0))

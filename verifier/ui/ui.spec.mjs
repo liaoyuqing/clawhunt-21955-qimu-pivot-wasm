@@ -105,26 +105,43 @@ test('bad rows are reported with line numbers, table not replaced', async ({ pag
 });
 
 test('cancel on 360k rows and then run to completion', async ({ page }) => {
-  test.setTimeout(240000);
-  await page.goto('/');
-  await loadFile(page, BIG, '已载入 360000 行');
+  test.setTimeout(300000);
+  const status = page.locator('[data-testid="query-status"]');
+  const cancel = page.locator('[data-testid="cancel"]');
+  // A heavier query (all five dimensions, no top_n) is used so that the
+  // chunked worker is still running when the cancel click is delivered.
+  async function prepareHeavy() {
+    await page.goto('/');
+    await loadFile(page, BIG, '已载入 360000 行');
+    for (const d of ['store', 'channel', 'month']) await page.locator('[data-testid="gb-' + d + '"]').check();
+    await page.locator('[data-testid="topn-enabled"]').uncheck();
+  }
+  await prepareHeavy();
   let cancelled = false;
-  for (let attempt = 0; attempt < 4 && !cancelled; attempt++) {
+  for (let attempt = 0; attempt < 5 && !cancelled; attempt++) {
     await page.locator('[data-testid="run"]').click();
-    await page.locator('[data-testid="progress-text"]').waitFor({ state: 'visible', timeout: 15000 }).catch(() => {});
-    if (await page.locator('[data-testid="query-status"]').textContent() === '计算中…') {
-      await page.locator('[data-testid="cancel"]').click();
-      try {
-        await expect(page.locator('[data-testid="query-status"]')).toHaveText('已取消', { timeout: 5000 });
-        cancelled = true;
-      } catch {
-        // the query may have finished before the cancel click; retry
-        await page.waitForTimeout(500);
-      }
+    // the cancel button is only enabled while a query is running; wait for it
+    await expect(cancel).toBeEnabled({ timeout: 10000 });
+    await expect(page.locator('[data-testid="progress-text"]')).toBeVisible({ timeout: 10000 });
+    if ((await status.textContent()) === '计算中…') {
+      await cancel.click({ timeout: 5000 }).catch(() => {});
+    }
+    try {
+      await expect(status).toHaveText('已取消', { timeout: 6000 });
+      cancelled = true;
+    } catch {
+      // The query finished before the click landed (possible on a very fast
+      // machine): reload for a clean state and retry the cancellation.
+      await prepareHeavy();
     }
   }
   expect(cancelled).toBe(true);
+  // a cancelled query must not publish any result rows
   expect(await page.locator('[data-testid="result-row"]').count()).toBe(0);
+  // switch back to the default query and let it run to completion
+  for (const d of ['store', 'channel', 'month']) await page.locator('[data-testid="gb-' + d + '"]').uncheck();
+  await page.locator('[data-testid="topn-enabled"]').check();
+  await page.locator('[data-testid="top-n"]').fill('5');
   const q = { contract: 'qimu-pivot-query/v1', group_by: ['region', 'category'], top_n: 5, order_by: 'net_minor', direction: 'desc' };
   const report = cliReport(BIG, q);
   await runAndWait(page);

@@ -51,7 +51,7 @@ Windows Git Bash 下同样可用（本次交付即用 Git Bash 实跑）；`PYTH
 | --- | --- | --- | --- |
 | 锁定门禁 | `python verifier/guard_check.py` | `GUARDS_OK baseline files=2 thresholds locked` | 0 |
 | 功能黄金矩阵 | `python verifier/oracle_suite.py` | 10 个 CSV（7 个固定夹具 + 3 个运行时随机 seed 的 hidden：有效 / CRLF / 坏行）× 17 个查询 × 参考 CLI / 参考 WASM / alt_b 全部 PASS（各 170 例）；导出与表一致 5/5 × 2 引擎 | 0 |
-| 性能基准 | `node verifier/bench.mjs` | 首查 54.45×（950.44 ms → 17.46 ms）、切维 93.43×（861.55 ms → 9.22 ms），门槛 8× / 15×；参考解 load_csv 中位数 255.37 ms（预算 3000 ms） | 0 |
+| 性能基准 | `node verifier/bench.mjs` | 首查 52.46×（935.69 ms → 17.84 ms）、切维 85.19×（820.42 ms → 9.63 ms），门槛 8× / 15×；参考解 load_csv 中位数 254.86 ms（预算 3000 ms） | 0 |
 | 变异体 | `python verifier/run_mutants.py` | `MUTANTS_KILLED 8/8` | 0 |
 | 页面测试 | `bash verifier/ui/run_ui.sh` | 6 项 Playwright 用例通过，`UI_OK` | 0 |
 | 复现 | `bash scripts/verify.sh` | 见 verification/logs/repro_*.log | 0 |
@@ -84,7 +84,7 @@ cd web && npm ci && npm run build
 
 - `solution/crates/pivot-core/src/lib.rs`：`Index::build` 一次解析校验；`Vec<u16>` 字典码列（store/region/category/channel/month）+ `Vec<u32>` 订单字典 id + `Vec<i64>` 净额/数量列；过滤位图按 (维度, 排序后的值集合) 缓存；查询可按行分块推进（`begin_run/step_run`），非空组用混合进制稠密数组聚合；结果按查询 JSON 文本缓存（最多 8 条）。
 - `solution/crates/pivot-wasm/src/lib.rs`：保留 `contract_version/load_dims/load_csv/query/reset/scan_rows_csv`，新增 `query_begin/query_step/query_cancel`。
-- `solution/web/src/workers/pivot.worker.js`：`query_begin` 后每 4096 行 `query_step` 一次，每次 `await setTimeout(0)` 让出事件循环以接收 cancel / 新查询；generation 机制保证旧查询被顶替；命中结果缓存时一步返回。
+- `solution/web/src/workers/pivot.worker.js`：`query_begin` 后每 512 行 `query_step` 一次，每次 `await setTimeout(0)` 让出事件循环以接收 cancel / 新查询；generation 机制保证旧查询被顶替；命中结果缓存时一步返回。
 - `solution/web/src/App.jsx`：`data-testid` 与契约 §7 一致；`runIdRef` 丢弃任何旧 id 的 progress/result/cancelled/error；导出复用同一 `reportToCsv`。
 - 把 `solution/crates/`、`solution/web/` 覆盖到 `workspace/` 即得提交版（也可看 `solution/README.md`）。
 
