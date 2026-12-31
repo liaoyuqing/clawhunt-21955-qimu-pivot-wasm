@@ -6,7 +6,7 @@
 - 唯一口径契约：[brief/query-contract.md](brief/query-contract.md)（报告 `qimu-report/v1`、错误 `qimu-error/v1`、WASM 导出、页面行为与 DOM 约定）
 - 初始慢速但正确的 workspace：`workspace/`（Rust 1.83 workspace + React/Vite 页面 + 合成数据生成器）
 - 参考解：`solution/`（列式缓冲/字典编码/一次建索引/过滤位图/查询结果缓存/Worker 分块可取消）
-- verifier：`verifier/`（Python 独立 oracle、黄金矩阵、8 个变异体、性能基准、Playwright 页面测试）
+- verifier：`verifier/`（Python 独立 oracle、黄金矩阵、8 个变异体、性能基准、Playwright 页面测试、旧导出 scan_rows 回归、分块协议检查）
 - 证据与日志：`verification/`（真实命令输出）
 - 来源与授权：[PROVENANCE.md](PROVENANCE.md)、[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)、[MANIFEST.md](MANIFEST.md)
 
@@ -51,7 +51,9 @@ Windows Git Bash 下同样可用（本次交付即用 Git Bash 实跑）；`PYTH
 | --- | --- | --- | --- |
 | 锁定门禁 | `python verifier/guard_check.py` | `GUARDS_OK baseline files=2 thresholds locked` | 0 |
 | 功能黄金矩阵 | `python verifier/oracle_suite.py` | 10 个 CSV（7 个固定夹具 + 3 个运行时随机 seed 的 hidden：有效 / CRLF / 坏行）× 17 个查询 × 参考 CLI / 参考 WASM / alt_b 全部 PASS（各 170 例）；导出与表一致 5/5 × 2 引擎 | 0 |
-| 性能基准 | `node verifier/bench.mjs` | 首查 52.46×（935.69 ms → 17.84 ms）、切维 85.19×（820.42 ms → 9.63 ms），门槛 8× / 15×；参考解 load_csv 中位数 254.86 ms（预算 3000 ms） | 0 |
+| 旧导出回归 | `node verifier/scan_rows_check.mjs` | `SCAN_ROWS_OK checks=8 failed=0`（scan_rows_csv：4 合法夹具回调 160/62/17/16 + 3 坏夹具零回调 Err + reset 后重载） | 0 |
+| 分块协议 | `node verifier/chunked_protocol_check.mjs` | `PROTO_OK checks=9 failed=0`（query_begin/step/cancel：真分块 5 步=一次性结果、cached、cancel 无报告、新 begin 顶替、reset 后报错） | 0 |
+| 性能基准 | `node verifier/bench.mjs` | 首查 64.74×（2696.38 ms → 41.65 ms）、切维 79.72×（2092.67 ms → 26.25 ms），门槛 8× / 15×；参考解 load_csv 中位数 717.37 ms（预算 3000 ms） | 0 |
 | 变异体 | `python verifier/run_mutants.py` | `MUTANTS_KILLED 8/8` | 0 |
 | 页面测试 | `bash verifier/ui/run_ui.sh` | 6 项 Playwright 用例通过，`UI_OK` | 0 |
 | 复现 | `bash scripts/verify.sh` | 见 verification/logs/repro_*.log | 0 |

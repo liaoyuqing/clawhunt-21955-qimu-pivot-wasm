@@ -1,41 +1,61 @@
 == [0/4] guards: locked baseline + locked thresholds ==
 GUARDS_OK baseline files=2 thresholds locked
 == [1/4] functional golden matrix (oracle vs ref CLI / ref WASM / alt_b) ==
-SUITE fixtures=10 queries=17 hidden_seed=242981666
+SUITE fixtures=10 queries=17 hidden_seed=241973918
 ENGINE ref_cli PASS cases=170
 ENGINE ref_wasm PASS cases=170
 ENGINE alt_b PASS cases=170
 EXPORT ref_cli PASS checks=5
 EXPORT alt_b PASS checks=5
 VERIFIER_FUNCTIONAL_OK
+== [1.5/4] legacy export scan_rows_csv + chunked query protocol ==
+SCAN_OK f01_basic_lf callbacks=160 first=F1-00001 last=F1-00078
+SCAN_OK f02_bom_crlf callbacks=62 first=订单-0001 last=订单-0004
+SCAN_OK f04_refunds_dupes callbacks=17 first=R-0001 last=R-0007
+SCAN_OK f07_ties callbacks=16 first=T5 last=D4
+SCAN_OK f03_quoted_newlines rejected: bad_rows rows=11
+SCAN_OK f05_bad_rows_mixed rejected: bad_rows rows=13
+SCAN_OK f06_bad_header rejected: bad_header
+SCAN_OK post-reset scan works count=16
+SCAN_ROWS_OK checks=8 failed=0
+PROTO_OK contract_version=qimu-pivot-wasm/v1
+PROTO_OK chunked execution advances in chunks steps=5 scanned=160/160
+PROTO_OK chunked report == one-shot report
+PROTO_OK cached begin returns cached=true
+PROTO_OK cached chunked report == query() report steps=1
+PROTO_OK cancel test run is in progress after one step scanned=1
+PROTO_OK query_step after cancel errors (no active query)
+PROTO_OK fresh begin supersedes unfinished run
+PROTO_OK query after reset errors: {"contract":"qimu-error/v1","error":"bad_header","message":"
+PROTO_OK checks=9 failed=0
 == [2/4] performance (interleaved 7 runs, locked baseline) ==
 BENCH rows=360000 iterations=7 warmup=1
-BENCH first:  baseline_median_ms=935.69 reference_median_ms=17.84 speedup=52.46
-BENCH switch: baseline_median_ms=820.42 reference_median_ms=9.63 speedup=85.19
-BENCH reference load_csv median_ms=254.86 (budget 3000)
-PERF_OK first_speedup=52.46 switch_speedup=85.19
+BENCH first:  baseline_median_ms=2696.38 reference_median_ms=41.65 speedup=64.74
+BENCH switch: baseline_median_ms=2092.67 reference_median_ms=26.25 speedup=79.72
+BENCH reference load_csv median_ms=717.37 (budget 3000)
+PERF_OK first_speedup=64.74 switch_speedup=79.72
 == [3/4] web UI (Playwright) ==
 npm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 [2m[WebServer] [22mnpm warn Unknown env config "minimum-release-age". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
-[2m[WebServer] [22m(node:57508) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(node:33964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 [2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
 
 Running 6 tests using 1 worker
 
-(node:49584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:29848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:49584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:29848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok 1 ui.spec.mjs:42:1 › upload, default pivot, totals (613ms)
-  ok 2 ui.spec.mjs:57:1 › multi-select filters and top_n override (BOM + CRLF fixture) (353ms)
-  ok 3 ui.spec.mjs:72:1 › TopN tie-break by key ascending and CSV export equals table (838ms)
-  ok 4 ui.spec.mjs:94:1 › bad rows are reported with line numbers, table not replaced (214ms)
-  ok 5 ui.spec.mjs:107:1 › cancel on 360k rows and then run to completion (5.2s)
-  ok 6 ui.spec.mjs:151:1 › starting a new query while one is running: stale result never wins (9.1s)
+  ok 1 ui.spec.mjs:42:1 › upload, default pivot, totals (1.1s)
+  ok 2 ui.spec.mjs:57:1 › multi-select filters and top_n override (BOM + CRLF fixture) (1.2s)
+  ok 3 ui.spec.mjs:72:1 › TopN tie-break by key ascending and CSV export equals table (1.0s)
+  ok 4 ui.spec.mjs:94:1 › bad rows are reported with line numbers, table not replaced (587ms)
+  ok 5 ui.spec.mjs:107:1 › cancel on 360k rows and then run to completion (8.7s)
+  ok 6 ui.spec.mjs:151:1 › starting a new query while one is running: stale result never wins (24.1s)
 
-  Slow test file: ui.spec.mjs (16.3s)
+  Slow test file: ui.spec.mjs (36.7s)
   Consider splitting slow test files to speed up parallel execution
-  6 passed (20.5s)
+  6 passed (44.4s)
 UI_OK
 == [4/4] all checks passed ==
 VERIFIER_OK

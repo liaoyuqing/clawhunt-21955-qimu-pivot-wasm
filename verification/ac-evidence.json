@@ -47,19 +47,23 @@
       "id": 3,
       "criterion": "verifier 由工程师独立设计复核，覆盖功能与回归，含正确性检查，适用时含性能/交互。",
       "artifacts": [
-        "verifier/oracle.py (Python 标准库独立实现)",
-        "verification/alt_b/cli.mjs (独立 JS 实现)",
+        "verifier/oracle.py (Python 标准库独立实现，按 brief/query-contract.md 从零编写)",
+        "verification/alt_b/cli.mjs (独立 JS 实现，仅功能矩阵与导出)",
         "verifier/fixtures/make_fixtures.py (7 个固定夹具) + 运行时随机 seed 的 hidden 夹具（有效 / CRLF / 坏行）",
         "verifier/bench.mjs + verifier/perf-contract.json + verifier/baseline/ (SHA-256 锁定原版只读 WASM)",
         "verifier/ui/ui.spec.mjs (Playwright 6 用例)",
-        "verifier/REVIEW.md"
+        "verifier/scan_rows_check.mjs (旧导出 scan_rows_csv 回归, SCAN_ROWS_OK checks=8)",
+        "verifier/chunked_protocol_check.mjs (query_begin/query_step/query_cancel 协议, PROTO_OK checks=9)",
+        "verifier/REVIEW.md (覆盖声明 + 独立性说明 + 独立复核节)",
+        "verifier/INDEPENDENT-REVIEW.md (独立复核报告，由非参考解作者的复核者撰写；若尚未存在则见 INDEPENDENT-REVIEW-REQUEST.md 任务包)"
       ],
       "evidence": [
         "verification/logs/verifier_run.log",
+        "verification/logs/run_mutants.log",
         "verification/ac-evidence.json"
       ],
       "reproduce": "bash verifier/run.sh  # 预期末行 VERIFIER_OK",
-      "limitation": "断言与参考解作者同为本次交付代理（AI），无外部人类工程师签字；REVIEW.md 如实声明。"
+      "limitation": "作者自查（oracle/alt_b/变异体/性能/UI/协议检查）不替代 AC3 独立复核；独立复核由 lead 另行指派的非参考解作者复核者按 delivery/work/21955/INDEPENDENT-REVIEW-REQUEST.md 执行并写 verifier/INDEPENDENT-REVIEW.md（如实写明身份，不得签成人类工程师）。Dockerfile 未实际 docker build。"
     },
     {
       "id": 4,

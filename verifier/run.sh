@@ -33,6 +33,10 @@ fi
 echo "== [1/4] functional golden matrix (oracle vs ref CLI / ref WASM / alt_b) =="
 "$PYTHON" verifier/oracle_suite.py
 
+echo "== [1.5/4] legacy export scan_rows_csv + chunked query protocol =="
+"$NODE" verifier/scan_rows_check.mjs
+"$NODE" verifier/chunked_protocol_check.mjs
+
 echo "== [2/4] performance (interleaved 7 runs, locked baseline) =="
 "$NODE" verifier/bench.mjs
 
