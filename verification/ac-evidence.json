@@ -54,16 +54,18 @@
         "verifier/ui/ui.spec.mjs (Playwright 6 用例)",
         "verifier/scan_rows_check.mjs (旧导出 scan_rows_csv 回归, SCAN_ROWS_OK checks=8)",
         "verifier/chunked_protocol_check.mjs (query_begin/query_step/query_cancel 协议, PROTO_OK checks=9)",
+        "verifier/cli_exit_check.mjs (N1 建议：CLI 退出码 0/2/3/4/5 端到端, CLI_EXIT_OK checks=14)",
         "verifier/REVIEW.md (覆盖声明 + 独立性说明 + 独立复核节)",
         "verifier/INDEPENDENT-REVIEW.md (独立复核报告，由非参考解作者的复核者撰写；若尚未存在则见 INDEPENDENT-REVIEW-REQUEST.md 任务包)"
       ],
       "evidence": [
         "verification/logs/verifier_run.log",
         "verification/logs/run_mutants.log",
+        "verifier/INDEPENDENT-REVIEW.md",
         "verification/ac-evidence.json"
       ],
-      "reproduce": "bash verifier/run.sh  # 预期末行 VERIFIER_OK",
-      "limitation": "作者自查（oracle/alt_b/变异体/性能/UI/协议检查）不替代 AC3 独立复核；独立复核由 lead 另行指派的非参考解作者复核者按 delivery/work/21955/INDEPENDENT-REVIEW-REQUEST.md 执行并写 verifier/INDEPENDENT-REVIEW.md（如实写明身份，不得签成人类工程师）。Dockerfile 未实际 docker build。"
+      "reproduce": "bash verifier/run.sh  # 预期末行 VERIFIER_OK（含 SCAN_ROWS_OK/PROTO_OK/CLI_EXIT_OK 段）；独立复核报告 verifier/INDEPENDENT-REVIEW.md（PASS-WITH-NOTES）",
+      "limitation": "作者自查（oracle/alt_b/变异体/性能/UI/协议/退出码检查）不替代 AC3 独立复核；独立复核由 lead 指派的非参考解作者复核者独立 AI 代理 independent-review-21955 亲自实跑并撰写 verifier/INDEPENDENT-REVIEW.md（19672B，SHA-256 bae9fd14…；身份为独立 AI 代理、非人类工程师，无人类签名），判定 PASS-WITH-NOTES（功能/回归正确性/性能/交互四类 PASS；N1–N9 非阻断建议，N10 流程项已由作者重算 MANIFEST/PROVENANCE 并复跑两项检查）。Dockerfile 未实际 docker build。"
     },
     {
       "id": 4,

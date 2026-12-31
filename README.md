@@ -53,13 +53,14 @@ Windows Git Bash 下同样可用（本次交付即用 Git Bash 实跑）；`PYTH
 | 功能黄金矩阵 | `python verifier/oracle_suite.py` | 10 个 CSV（7 个固定夹具 + 3 个运行时随机 seed 的 hidden：有效 / CRLF / 坏行）× 17 个查询 × 参考 CLI / 参考 WASM / alt_b 全部 PASS（各 170 例）；导出与表一致 5/5 × 2 引擎 | 0 |
 | 旧导出回归 | `node verifier/scan_rows_check.mjs` | `SCAN_ROWS_OK checks=8 failed=0`（scan_rows_csv：4 合法夹具回调 160/62/17/16 + 3 坏夹具零回调 Err + reset 后重载） | 0 |
 | 分块协议 | `node verifier/chunked_protocol_check.mjs` | `PROTO_OK checks=9 failed=0`（query_begin/step/cancel：真分块 5 步=一次性结果、cached、cancel 无报告、新 begin 顶替、reset 后报错） | 0 |
-| 性能基准 | `node verifier/bench.mjs` | 首查 64.74×（2696.38 ms → 41.65 ms）、切维 79.72×（2092.67 ms → 26.25 ms），门槛 8× / 15×；参考解 load_csv 中位数 717.37 ms（预算 3000 ms） | 0 |
-| 变异体 | `python verifier/run_mutants.py` | `MUTANTS_KILLED 8/8` | 0 |
+| CLI 退出码（N1 建议） | `node verifier/cli_exit_check.mjs` | `CLI_EXIT_OK checks=14 failed=0`（--version→report/v1；bad_query→3；bad_dims→4；io→5；bad_header/bad_rows→2） | 0 |
+| 性能基准 | `node verifier/bench.mjs` | 首查 55.74×（2665.87 ms → 47.83 ms）、切维 96.86×（2140.24 ms → 22.10 ms），门槛 8× / 15×；参考解 load_csv 中位数 609.66 ms（预算 3000 ms） | 0 |
+| 变异体 | `python verifier/run_mutants.py` | `MUTANTS_KILLED 8/8`（hidden_seed=562508855） | 0 |
 | 页面测试 | `bash verifier/ui/run_ui.sh` | 6 项 Playwright 用例通过，`UI_OK` | 0 |
 | 复现 | `bash scripts/verify.sh` | 见 verification/logs/repro_*.log | 0 |
-| 包检查/来源 | 见上 | `PACKAGE_OK` / `PROVENANCE_OK` | 0 |
+| 包检查/来源 | `python tools/check_package.py` / `check_provenance.py` | `PACKAGE_OK listed=114 required=32` / `PROVENANCE_OK files=114` | 0 |
 
-（上述数值取自本次交前的 `verification/logs/` 实跑日志；重跑会刷新日志与数值，门槛不变。）
+（上述数值取自本次交前 `verification/logs/` 的最终实跑日志；重跑会刷新日志与数值，门槛不变。独立复核结论：`verifier/INDEPENDENT-REVIEW.md`，PASS-WITH-NOTES，独立 AI 代理 `independent-review-21955` 撰写，非人类工程师签字。）
 
 ## 初始 workspace 怎么跑
 
